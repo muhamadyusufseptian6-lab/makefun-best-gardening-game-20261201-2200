@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira's Emberleaf Garden — 120 gold by the Harvest Festival</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="title-block">
+      <h1>🌻 Mira's Emberleaf Garden</h1>
+      <div id="goal-line" class="subtitle"></div>
+    </div>
+    <div class="stat" id="stat-day"></div>
+    <div class="stat" id="stat-season"></div>
+    <div class="stat" id="stat-gold"></div>
+    <div class="stat" id="stat-water"></div>
+    <div class="stat" id="stat-festival"></div>
+  </header>
+
+  <div id="calendar" aria-label="Season calendar"></div>
+
+  <main>
+    <aside id="left">
+      <section class="panel" id="tools-panel">
+        <h2>🧑‍🌾 Mira &amp; her tools</h2>
+        <p id="mira-hand" class="mira-hand"></p>
+        <div class="tool-row">
+          <button id="tool-can" class="tool-btn"></button>
+          <button id="tool-basket" class="tool-btn"></button>
+        </div>
+        <button id="well-btn" class="wide-btn"></button>
+      </section>
+
+      <section class="panel" id="seeds-panel">
+        <h2>🌱 Seed pouch <span id="seed-total" class="panel-note"></span></h2>
+        <p class="panel-hint">Click a seed, then click an empty bed. Keys 1–4 pick seeds.</p>
+        <div id="seed-list"></div>
+      </section>
+
+      <section class="panel" id="harvest-panel">
+        <h2>🧺 Harvest basket <span id="harvest-total" class="panel-note"></span></h2>
+        <div id="harvest-list"></div>
+      </section>
+    </aside>
+
+    <section id="garden">
+      <div class="garden-head">
+        <h2>🥕 The twelve beds of Emberleaf Hollow</h2>
+        <p class="garden-hint">Click a bed with the tool in hand. Dry soil stalls growth — keep it damp!</p>
+      </div>
+      <div id="bed-grid"></div>
+    </section>
+
+    <aside id="right">
+      <section class="panel" id="goal-panel">
+        <h2>🎪 The festival plan</h2>
+        <p id="goal-season"></p>
+        <p id="goal-stats" class="goal-stats"></p>
+        <button id="end-day-btn" class="wide-btn end-day"></button>
+        <button id="restart-btn" class="wide-btn">↺ Restart the 14 days</button>
+        <button id="help-btn" class="wide-btn">? How to play</button>
+      </section>
+
+      <section class="panel" id="log-panel">
+        <h2>📖 Garden diary</h2>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="help-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2>How to play Mira's Emberleaf Garden</h2>
+      <p><b>The goal:</b> earn <b>120 gold</b> by the <b>Harvest Festival on Day 14</b>, or the stall stays half empty.</p>
+      <ul>
+        <li><b>Plant:</b> pick a seed (click it, or keys 1–4), then click an empty bed.</li>
+        <li><b>Water:</b> pick the watering can (W), then click a bed. Crops only grow on days their soil is at least 30% damp. Water carries between days — but soil dries 25% every night.</li>
+        <li><b>Harvest:</b> pick the basket (H), then click a ripe crop. It sells at once. Ripe crops left 2 days wither — pick them fast!</li>
+        <li><b>Seasons:</b> Sunpetal pays 9g in Sunleaf (Days 1–7); Emberroot pays 33g in Emberfall (Days 8–14). Plant now for the season that rewards it.</li>
+        <li><b>End the day:</b> Space or the End Day button. Crops grow overnight if they were watered.</li>
+        <li><b>Refill:</b> the can holds 10 waterings. The stone well refills it for free.</li>
+      </ul>
+      <p>Sunpetal: 2 days · Moonbean: 3 days · Frostmelon: 4 days · Emberroot: 5 days.</p>
+      <button id="help-close" class="wide-btn">Got it — back to the garden</button>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <p id="end-stats" class="goal-stats"></p>
+      <button id="end-restart" class="wide-btn">↺ Plant a new 14 days</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/crops.js"></script>
+<script src="js/state.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/shots.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
